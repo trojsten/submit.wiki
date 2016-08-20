@@ -1,0 +1,37 @@
+Treba si pozrieť `submit/settings.py` a ponastavaovať hlavne funkcie. 
+
+## Customizovatelne permissiony na viewoch
+Nastavuju sa definovanim funkcii v settingoch:
+
+`SUBMIT_CAN_POST_SUBMIT(receiver, user)`
+- submitovat moze defaultne hocikto (treba von z templatetagu kontolovat ci je aspon prihlaseny)
+- da sa tu nastavit, aby sa nedalo submitovat pred zverejenim ulohy ak nie si admin
+
+`SUBMIT_HAS_ADMIN_PRIVILEGES_FOR_RECEIVER(receiver, user)`
+- na zobrazenie stránky submitu: kazdy vidi svoje, admin vidi vsetky
+- admin moze submit pretestovat, upravit a vidi diff kazdeho vstupu pri WA
+- da sa tu nastavit, aby specificke submity videli len veduci stredoskolskych seminarov / admini z istej skupiny
+
+## Názov submit forulára (zobrazený naľavo od formu)
+Vyriesi si kazdy web sam pomocou vlastnej funkcie: `type(receiver) -> [source, description, link]`
+- da sa nastavit ako argument templatetagu submit-form (toto potom podporuje translation)
+- primarne sa ale taha z JSONu (ak sa nastavi default caption pre submitreveiver templates, nazvy nebudu prelozene), tento sposob odporucam, ak bude mat specialna uloha vela receiverov so specifickymi menami (napr. 5 poduloh)
+
+## Template stránky submitu  
+Vonkajšia appka si ho overridne a vloží tam
+- názov úlohy, ku ktorej je submit
+- back link na úlohu / zoznam úloh / stránku s odovzdávaním
+
+## Konfigurácia testovača
+- `JUDGE_INTERFACE_IDENTITY` - podľa tohto sa testovač rozhodne, kam poslať protokol + používatelia na testovači budú mať priečinky so submitmi: JUDGE_INTERFACE_IDENTITY-user_id
+- `JUDGE_ADDRESS` a `JUDGE_PORT` treba správne nastaviť
+- Priečinok, v ktorom sú vstupy k danému receiveru je primárne určený položkou `inputs_folder_at_judge` v JSON configu, inak je nastavený funkciou `JUDGE_DEFAULT_INPUTS_FOLDER_FOR_RECEIVER`
+
+## Wizard na tvorenie receiverov k úlohe
+- treba pre každý seminár vytvoriť receiver templaty
+- na strane vonkajšieho webu je implementovaný wizard na tvorenie kola / úlohy, kde sa automaticky pridajú receiver
+
+## Papierovi riesitelia v databaze + rozobalkovanie
+- pri rozobalkovani sa vytvoria neaktivni pouzivatelia
+- vytvoria sa im submity pomocou appky na rozobalkovanie
+- pri reviewe sa im normalne nahodia body, mozno komentar?, mozno mozeme riesenie naskenovat ale nemalo by to byt treba
