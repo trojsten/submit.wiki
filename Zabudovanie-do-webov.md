@@ -1,5 +1,17 @@
 Treba si pozrieť `submit/settings.py` a ponastavaovať hlavne funkcie. 
 
+## Task model
+- nazov, cislo, kolo, kategoria ... (identifikacia, kam patri)
+- subory zadanie/vzorak
+- opravovatelia (v submit app sa nestara, ze opravuju aj ludia)
+
+Mozno v samostatnom modeli scoring?
+- max automaticke body (external + testovac)
+- max manualne body
+- za ulohu su celociselne body
+
+- ma one-to-many vztah so submit receiverami (kedze Django nepodporuje 1-m, treba bud m-m alebo implementovat v submit app SubmitReceiversGroup, pricom by mal SubmitReceiver FK na tuto skupinu
+
 ## Customizovatelne permissiony na viewoch
 Nastavuju sa definovanim funkcii v settingoch:
 
@@ -30,6 +42,9 @@ Vonkajšia appka si ho overridne a vloží tam
 ## Odovzdavanie po konci kola
 - treba implementovat `SUBMIT_POST_SUBMIT_FORM_VIEW.is_submit_accepted` aby podla terminu nastavil `ACCEPTED_WITH_PENALIZATION`
 - vysledkovka potom urci velkost penalizacie pre taketo submity
+
+## Opravovanie 
+opravovacie GUI je v samostatnej appke `reviews`
 
 ## Wizard na tvorenie receiverov k úlohe
 - treba pre každý seminár vytvoriť receiver templaty
