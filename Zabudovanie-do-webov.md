@@ -27,6 +27,10 @@ Vonkajšia appka si ho overridne a vloží tam
 - `JUDGE_ADDRESS` a `JUDGE_PORT` treba správne nastaviť
 - Priečinok, v ktorom sú vstupy k danému receiveru je primárne určený položkou `inputs_folder_at_judge` v JSON configu, inak je nastavený funkciou `JUDGE_DEFAULT_INPUTS_FOLDER_FOR_RECEIVER`
 
+## Odovzdavanie po konci kola
+- treba implementovat `SUBMIT_POST_SUBMIT_FORM_VIEW.is_submit_accepted` aby podla terminu nastavil `ACCEPTED_WITH_PENALIZATION`
+- vysledkovka potom urci velkost penalizacie pre taketo submity
+
 ## Wizard na tvorenie receiverov k úlohe
 - treba pre každý seminár vytvoriť receiver templaty
 - na strane vonkajšieho webu je implementovaný wizard na tvorenie kola / úlohy, kde sa automaticky pridajú receiver
