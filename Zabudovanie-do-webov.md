@@ -54,3 +54,11 @@ opravovacie GUI je v samostatnej appke `reviews`
 - pri rozobalkovani sa vytvoria neaktivni pouzivatelia
 - vytvoria sa im submity pomocou appky na rozobalkovanie
 - pri reviewe sa im normalne nahodia body, mozno komentar?, mozno mozeme riesenie naskenovat ale nemalo by to byt treba
+
+## Dotknute appky v trojstenwebe
+contests - Task model a typy submitov
+results
+reviews
+rules
+special - vytvaranie submitov cez API
+submit - of course sa stary submit zmaze cely
