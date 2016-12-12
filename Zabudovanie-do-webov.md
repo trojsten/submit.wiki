@@ -61,4 +61,11 @@ opravovacie GUI je v samostatnej appke `reviews`
 - reviews
 - rules
 - special - vytvaranie submitov cez API
-- submit - of course sa stary submit zmaze cely
+- submit - of course sa stary submit zmaze cely a bude treba zmenit strukturu folderov
+  - V novej submit app nie su nasledovne veci, ktore su v starej a treba ich zachovat na strane webu:
+    - round_submit_page
+    - active_rounds_submit_page
+    - markdown v komentároch vedúcich
+
+
+Ku väčšine z nich bude treba robiť aj **dátové migrácie**.
