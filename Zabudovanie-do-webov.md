@@ -45,6 +45,10 @@ Vonkajšia appka si ho overridne a vloží tam
 
 ## Opravovanie 
 opravovacie GUI je v samostatnej appke `reviews`
+model `Review` má predpripravené fieldy pre reviews:
+- `short_response`  - krátky popis stavu (skratka): `waiting for review, reviewed,  won't be reivewed...`
+- `comment` - dlhší komentár opravovateľa. Zobrazuje sa na stránke submitu ale len ako plaintext. Trojstenweb podporoval markdown tak, že model review mal metódu `rendered_comment`. Po novom sa to vyrieši templatetagom, že toto prežeň markdownom.
+- `file_path` (nie je field) - opravený súbor
 
 ## Wizard na tvorenie receiverov k úlohe
 - treba pre každý seminár vytvoriť receiver templaty
