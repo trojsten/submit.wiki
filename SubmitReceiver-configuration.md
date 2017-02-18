@@ -1,4 +1,6 @@
-Tuto je stručný prehľad nastavení SubmitReceivera:
+Tuto je stručný prehľad nastavení SubmitReceivera.
+
+Pre presnejší popis vlastností pozri: https://github.com/trojsten/submit/blob/master/submit/models.py#L43
 
 - form
 	- caption
@@ -6,6 +8,8 @@ Tuto je stručný prehľad nastavení SubmitReceivera:
 	- languages (do databazy sa ulozi ako sucast nazvu suboru)
 	- (has_text_area)
 - external_link
+- allow_external_submits
+- token
 
 - send_to_judge
 - inputs_folder_at_judge
@@ -15,7 +19,6 @@ Tuto je stručný prehľad nastavení SubmitReceivera:
 
 - (max. velkost suboru) 
 - (delay medzi submitmi)
-- (secret pre externu appku)
 
 Čo sem nepatrí
 - manually_graded, human / automatic - výsledkovka si podľa ostatných nastavení určí, kam zarátať body z receivera
